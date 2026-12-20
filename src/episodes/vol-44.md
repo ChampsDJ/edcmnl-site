@@ -6,7 +6,7 @@ date: '2026-06-13'
 coverImage: /img/episodes/vol-44.jpg
 excerpt: 'June''s exclusive sets, live and ready to watch.'
 nextShow: >-
-  Our next go-live date is July 18th at 7PM ET/4PM PT for Volume 45. Until then
+  Our next go-live date is July 18th at 7PM ET/4PM PT for [Volume 45](/episodes/vol-45/). Until then
   catch us live for MNL Rewind every Sunday night at 8PM ET/5PM PT!
 djs:
   - name: Champs

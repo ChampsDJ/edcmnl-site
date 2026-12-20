@@ -6,7 +6,7 @@ date: '2026-09-12'
 coverImage: /img/episodes/vol-47.jpg
 excerpt: 'September''s exclusive sets, plus a 500-follower celebration segment.'
 nextShow: >-
-  Our next go-live date is October 17th at 7PM ET / 4PM PT for Volume 48 — our
+  Our next go-live date is October 17th at 7PM ET / 4PM PT for [Volume 48](/episodes/vol-48/) — our
   biggest Music Night LIVE yet. Catch us for MNL Rewind every Sunday night at
   8PM ET / 5PM PT until then.
 djs:

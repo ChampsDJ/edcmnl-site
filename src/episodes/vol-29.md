@@ -5,7 +5,7 @@ permalink: /episodes/vol-29/
 date: '2025-01-18'
 coverImage: /img/episodes/vol-29.jpg
 excerpt: Happy New Year! January's exclusive sets.
-nextShow: Our next go-live date is February 15th for Volume 30!
+nextShow: Our next go-live date is February 15th for [Volume 30](/episodes/vol-30/)!
 djs:
   - name: Ekso
     link: 'https://www.instagram.com/ekso.music'

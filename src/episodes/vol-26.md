@@ -5,7 +5,7 @@ permalink: /episodes/vol-26/
 date: '2024-10-19'
 coverImage: /img/episodes/vol-26.jpg
 excerpt: The third spoopy edition — 8 exclusively spoopy MNL sets.
-nextShow: Our next go-live date is November 16th for Volume 27!
+nextShow: Our next go-live date is November 16th for [Volume 27](/episodes/vol-27/)!
 djs:
   - name: Spectral Redshift
     link: 'https://soundcloud.com/spectral_redshift/'

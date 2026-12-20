@@ -6,7 +6,7 @@ date: '2026-04-18'
 coverImage: /img/episodes/vol-43.jpg
 excerpt: 'April''s exclusive sets, live and ready to watch.'
 nextShow: >-
-  Our next go-live date is June 13th for Volume 44, which starts our FOURTH YEAR
+  Our next go-live date is June 13th for [Volume 44](/episodes/vol-44/), which starts our FOURTH YEAR
   doing this show!! Amazing. We're off in May for our annual EDC Las Vegas
   break. Until then catch us live for MNL Rewind every Sunday night at 8PM
   ET/5PM PT and have a HAPPY AND HEALTHY EDC LAS VEGAS 2026!

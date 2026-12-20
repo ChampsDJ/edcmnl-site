@@ -5,7 +5,7 @@ permalink: /episodes/vol-32/
 date: '2025-04-19'
 coverImage: /img/episodes/vol-32.jpg
 excerpt: Happy 4/20! April's exclusive sets.
-nextShow: 'Our next go-live date is June 21st for Volume 33, our 3-year anniversary!'
+nextShow: 'Our next go-live date is June 21st for [Volume 33](/episodes/vol-33/), our 3-year anniversary!'
 djs:
   - name: Delanada
     link: 'https://soundcloud.com/user-743918783'

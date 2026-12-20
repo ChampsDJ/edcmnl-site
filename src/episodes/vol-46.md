@@ -6,7 +6,7 @@ date: '2026-08-15'
 coverImage: /img/episodes/vol-46.jpg
 excerpt: 'August''s exclusive sets, live and ready to watch.'
 nextShow: >-
-  Our next go-live date is September 12th at 7PM ET/4PM PT for Volume 47! Until
+  Our next go-live date is September 12th at 7PM ET/4PM PT for [Volume 47](/episodes/vol-47/)! Until
   then catch us live for MNL Rewind every Sunday night at 8PM ET/5PM PT!
 djs:
   - name: Champs

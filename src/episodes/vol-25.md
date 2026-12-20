@@ -5,7 +5,7 @@ permalink: /episodes/vol-25/
 date: '2024-09-21'
 coverImage: /img/episodes/vol-25.jpg
 excerpt: '3 Music Night LIVE debuts this month, closing the show!'
-nextShow: Our next go-live date is October 19th for Volume 26!
+nextShow: Our next go-live date is October 19th for [Volume 26](/episodes/vol-26/)!
 djs:
   - name: Crux
     link: 'https://soundcloud.com/dj_crux1'

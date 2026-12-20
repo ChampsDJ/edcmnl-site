@@ -5,7 +5,7 @@ permalink: /episodes/vol-22/
 date: '2024-06-22'
 coverImage: /img/episodes/vol-22.png
 excerpt: 'Our 2-year anniversary show, back after EDC Las Vegas.'
-nextShow: Our next go-live date is July 20th.
+nextShow: Our next go-live date is [July 20th](/episodes/vol-23/).
 djs:
   - name: DJ RHF
     link: 'https://soundcloud.com/roundhappyface'

@@ -6,7 +6,7 @@ date: '2025-10-18'
 coverImage: /img/episodes/vol-37.jpg
 excerpt: Our annual spooky edition — October's exclusive sets.
 nextShow: >-
-  Our next go-live date is November 15th for Volume 38!! Until then catch us
+  Our next go-live date is November 15th for [Volume 38](/episodes/vol-38/)!! Until then catch us
   live for MNL Rewind every Sunday night at 8PM ET/5PM PT!
 djs:
   - name: HXADCBL

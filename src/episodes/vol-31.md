@@ -5,7 +5,7 @@ permalink: /episodes/vol-31/
 date: '2025-03-15'
 coverImage: /img/episodes/vol-31.jpg
 excerpt: It's the Ides of March! March's exclusive sets.
-nextShow: Our next go-live date is April 19th for Volume 32!
+nextShow: Our next go-live date is April 19th for [Volume 32](/episodes/vol-32/)!
 djs:
   - name: Georgio
     link: 'https://www.mixcloud.com/GSx/'

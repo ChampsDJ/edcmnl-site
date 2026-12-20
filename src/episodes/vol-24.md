@@ -5,7 +5,7 @@ permalink: /episodes/vol-24/
 date: '2024-08-17'
 coverImage: /img/episodes/vol-24.jpg
 excerpt: Papa and Ronin are back — all sets Oops! All Techno.
-nextShow: Our next go-live date is September 21st for Volume 25!
+nextShow: Our next go-live date is September 21st for [Volume 25](/episodes/vol-25/)!
 djs:
   - name: Night On Mars
     link: 'https://soundcloud.com/night-on-mars'

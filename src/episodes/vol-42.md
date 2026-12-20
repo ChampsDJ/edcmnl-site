@@ -6,7 +6,7 @@ date: '2026-03-14'
 coverImage: /img/episodes/vol-42.jpg
 excerpt: 'March''s exclusive sets, live and ready to watch.'
 nextShow: >-
-  Our next go-live date is April 18th for Volume 43!! Until then catch us live
+  Our next go-live date is April 18th for [Volume 43](/episodes/vol-43/)!! Until then catch us live
   for MNL Rewind every Sunday night at 8PM ET/5PM PT!
 djs:
   - name: 'Panda Dimension: DJ Panda b2b BlueDimension'

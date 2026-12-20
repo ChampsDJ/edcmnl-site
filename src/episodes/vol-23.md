@@ -6,8 +6,8 @@ date: '2024-07-20'
 coverImage: /img/episodes/vol-23.jpg
 excerpt: 'Champs'' second and final hosted MNL — house, trance, techno, dubstep and dnb.'
 nextShow: >-
-  Our next go-live date is August 17th for Oops All Techno Music Night LIVE,
-  Volume 24!
+  Our next go-live date is August 17th for [Oops All Techno Music Night LIVE,
+  Volume 24](/episodes/vol-24/)!
 djs:
   - name: Kazami
     link: 'https://soundcloud.com/kazamimusic'

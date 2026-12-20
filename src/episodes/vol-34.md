@@ -5,7 +5,7 @@ permalink: /episodes/vol-34/
 date: '2025-07-19'
 coverImage: /img/episodes/vol-34.jpg
 excerpt: 'Our 2nd genre-specific event: Oops All Trance, plus an After Dark special.'
-nextShow: Our next go-live date is August 16th for Volume 35!!
+nextShow: Our next go-live date is August 16th for [Volume 35](/episodes/vol-35/)!!
 djs:
   - name: DJ Panda
     link: 'https://soundcloud.com/amanda-waggoner-91594060'

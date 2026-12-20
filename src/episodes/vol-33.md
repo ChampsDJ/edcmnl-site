@@ -6,7 +6,7 @@ date: '2025-06-21'
 coverImage: /img/episodes/vol-33.jpg
 excerpt: Happy 3 Year Anniversary! A callback to our very first episode.
 nextShow: >-
-  Our next go-live date is July 19th for Volume 34, our Oops All Trance
+  Our next go-live date is July 19th for [Volume 34](/episodes/vol-34/), our Oops All Trance
   Edition!!
 djs:
   - name: RAAIN (Countdown Pre-Show)

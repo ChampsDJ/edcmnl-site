@@ -5,7 +5,7 @@ permalink: /episodes/vol-28/
 date: '2024-12-21'
 coverImage: /img/episodes/vol-28.jpg
 excerpt: Happy Holidays! December's exclusive sets.
-nextShow: Our next go-live date is January 18th for Volume 29!
+nextShow: Our next go-live date is January 18th for [Volume 29](/episodes/vol-29/)!
 djs:
   - name: RAAIN
     link: 'https://soundcloud.com/dj-raain'

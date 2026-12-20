@@ -6,7 +6,7 @@ date: '2026-02-14'
 coverImage: /img/episodes/vol-41.jpg
 excerpt: 'February''s exclusive sets, live and ready to watch.'
 nextShow: >-
-  Our next go-live date is March 14th for Volume 42!! Until then catch us live
+  Our next go-live date is March 14th for [Volume 42](/episodes/vol-42/)!! Until then catch us live
   for MNL Rewind every Sunday night at 8PM ET/5PM PT!
 djs:
   - name: DJ Panda

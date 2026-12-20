@@ -6,7 +6,7 @@ date: '2025-09-20'
 coverImage: /img/episodes/vol-36.jpg
 excerpt: 'September''s exclusive sets, including two surprise in-person sets.'
 nextShow: >-
-  Our next go-live date is October 18th for Volume 37, our Spooky Edition!!
+  Our next go-live date is October 18th for [Volume 37](/episodes/vol-37/), our Spooky Edition!!
   Until then catch us live for MNL Rewind every Sunday night at 8PM ET/5PM PT!
 djs:
   - name: JustinJ

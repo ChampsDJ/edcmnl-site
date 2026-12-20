@@ -5,7 +5,7 @@ permalink: /episodes/vol-30/
 date: '2025-02-15'
 coverImage: /img/episodes/vol-30.jpg
 excerpt: Happy Valentine's Day! February's exclusive sets.
-nextShow: Our next go-live date is March 15th for Volume 31!
+nextShow: Our next go-live date is March 15th for [Volume 31](/episodes/vol-31/)!
 djs:
   - name: Crux
     link: 'https://soundcloud.com/dj_crux1'

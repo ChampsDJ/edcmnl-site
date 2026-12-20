@@ -6,7 +6,7 @@ date: '2026-10-17'
 coverImage: /img/episodes/vol-48.jpg
 excerpt: 'Our 4th annual October Spoopy Edition featuring 7 DJs.'
 nextShow: >-
-  Our next go-live date is November 14th at 7PM ET / 4PM PT for Volume 49. Catch us for MNL Rewind every Sunday night at
+  Our next go-live date is November 14th at 7PM ET / 4PM PT for [Volume 49](/episodes/vol-49/). Catch us for MNL Rewind every Sunday night at
   8PM ET / 5PM PT until then.
 djs:
   - name: Raain

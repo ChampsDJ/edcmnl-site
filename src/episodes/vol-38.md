@@ -6,7 +6,7 @@ date: '2025-11-15'
 coverImage: /img/episodes/vol-38.jpg
 excerpt: 'November''s exclusive sets, live and ready to watch.'
 nextShow: >-
-  Our next go-live date is December 20th for Volume 39!! Until then catch us
+  Our next go-live date is December 20th for [Volume 39](/episodes/vol-39/)!! Until then catch us
   live for MNL Rewind every Sunday night at 8PM ET/5PM PT!
 djs:
   - name: Von Klaus

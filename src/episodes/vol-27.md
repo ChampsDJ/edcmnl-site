@@ -5,7 +5,7 @@ permalink: /episodes/vol-27/
 date: '2024-11-16'
 coverImage: /img/episodes/vol-27.jpg
 excerpt: 'November''s exclusive sets, live and ready to watch.'
-nextShow: Our next go-live date is December 21st for Volume 28!
+nextShow: Our next go-live date is December 21st for [Volume 28](/episodes/vol-28/)!
 djs:
   - name: HXADCBL
     link: 'https://www.mixcloud.com/hxadcbl/'

@@ -7,7 +7,7 @@ coverImage: /img/episodes/rewind-001.jpg
 excerpt: 'A special surprise LIVE Rewind featuring DJ Panda, Papabear, and HXADCBL.'
 series: Music Night REWIND
 nextShow: >-
-  Our next Music Night LIVE is on October 19th at 7pm ET! It will be our
+  Our next Music Night LIVE is on [October 19th](/episodes/vol-26/) at 7pm ET! It will be our
   Halloween episode with plenty of spooky surprises!
 djs:
   - name: HXADCBL

@@ -2,11 +2,11 @@
 layout: episode.njk
 title: EDC Discord Music Night LIVE Vol 39
 permalink: /episodes/vol-39/
-date: '2025-12-21'
+date: '2025-12-20'
 coverImage: /img/episodes/vol-39.jpg
 excerpt: 'December''s exclusive sets, live and ready to watch.'
 nextShow: >-
-  Our next go-live date is January 17th for Volume 40!! Until then catch us live
+  Our next go-live date is January 17th for [Volume 40](/episodes/vol-40/)!! Until then catch us live
   for MNL Rewind every Sunday night at 8PM ET/5PM PT!
 djs:
   - name: Spectral Redshift

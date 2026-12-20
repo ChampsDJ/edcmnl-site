@@ -6,7 +6,7 @@ date: '2025-08-16'
 coverImage: /img/episodes/vol-35.jpg
 excerpt: Our first Music Night LIVE hosted outside the normal MNL Studios.
 nextShow: >-
-  Our next go-live date is September 20th for Volume 36!! Until then catch us
+  Our next go-live date is September 20th for [Volume 36](/episodes/vol-36/)!! Until then catch us
   live for MNL Rewind every Sunday night at 8PM ET/5PM PT!
 djs:
   - name: HXADCBL (Surprise Intro Mix)

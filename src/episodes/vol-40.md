@@ -6,7 +6,7 @@ date: '2026-01-17'
 coverImage: /img/episodes/vol-40.jpg
 excerpt: 'January''s exclusive sets, live and ready to watch.'
 nextShow: >-
-  Our next go-live date is February 14th for Volume 41!! Until then catch us
+  Our next go-live date is February 14th for [Volume 41](/episodes/vol-41/)!! Until then catch us
   live for MNL Rewind every Sunday night at 8PM ET/5PM PT!
 djs:
   - name: Champs

@@ -6,7 +6,7 @@ date: '2026-07-18'
 coverImage: /img/episodes/vol-45.jpg
 excerpt: 'July''s exclusive sets, live and ready to watch.'
 nextShow: >-
-  Our next go-live date is August 15th at 7PM ET/4PM PT for Volume 46. Until
+  Our next go-live date is August 15th at 7PM ET/4PM PT for [Volume 46](/episodes/vol-46/). Until
   then catch us live for MNL Rewind every Sunday night at 8PM ET/5PM PT!
 djs:
   - name: Floorpocket
