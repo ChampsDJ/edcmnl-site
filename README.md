@@ -32,13 +32,14 @@ edcmnl-site/
 │   ├── css/
 │   │   └── style.css            ← all styling, one file
 │   ├── episodes/
-│   │   ├── vol-47.md              ← ONE FILE PER EPISODE — this is what you'll edit
-│   │   ├── vol-46.md
-│   │   └── ... (48 total, oldest to newest)
+│   │   ├── vol-50.md              ← ONE FILE PER EPISODE — this is what you'll edit
+│   │   ├── vol-49.md
+│   │   ├── ... (51 total: Vol 1–50 plus Rewind 1)
+│   │   └── rewind-001.md
 │   ├── img/
-│   │   ├── site/                  ← logo, mascot, favicon — see "Site-wide images" below
+│   │   ├── site/                  ← logo, mascot, favicon, header icons — see "Site-wide and episode images" below
 │   │   └── episodes/               ← per-episode cover art, named to match each .md slug
-│   ├── index.njk                  ← homepage template
+│   ├── index.njk                  ← homepage template (episode list, list/grid toggle)
 │   ├── 404.njk                     ← not-found page (see "SEO & crawler files" below)
 │   ├── sitemap.njk                  ← generates sitemap.xml at build time
 │   ├── robots.txt                    ← crawler rules, points at the sitemap
@@ -51,7 +52,7 @@ edcmnl-site/
 
 ## How a single episode file works
 
-Open any file in `src/episodes/`, e.g. `vol-47.md`. It has two parts:
+Open any file in `src/episodes/`, e.g. `vol-50.md`. It has two parts:
 
 1. **Front matter** — the YAML block between the `---` lines at the top.
    This is structured data: title, date, cover image, the DJ list with
@@ -63,12 +64,14 @@ Open any file in `src/episodes/`, e.g. `vol-47.md`. It has two parts:
 ```yaml
 ---
 layout: episode.njk
-title: "EDC Discord Music Night LIVE Vol 47"
-permalink: /episodes/vol-47/
-date: 2026-09-12
-coverImage: "/img/episodes/vol-47.jpg"
+title: "EDC Discord Music Night LIVE Vol 50"
+permalink: /episodes/vol-50/
+date: 2026-12-19
+coverImage: "/img/episodes/vol-50.jpg"
+excerpt: "Our 50th Episode Holiday Special featuring 6 exclusive DJ sets."
+nextShow: "Stay tuned for our next episode in late January!"
 djs:
-  - name: Delanada
+  - name: Spectral Redshift
     link: "https://soundcloud.com/..."
     items:
       - label: VOD
@@ -86,19 +89,24 @@ content in the episode template." Eleventy then:
   says `{{ content | safe }}`
 - Wraps the whole result in `base.njk` (because `episode.njk` itself has
   `layout: base.njk` in its own front matter — layouts can chain)
-- Writes the final HTML to `_site/episodes/vol-47/index.html`, using the
+- Writes the final HTML to `_site/episodes/vol-50/index.html`, using the
   `permalink` field to decide the path
 
 ## Front matter field reference
 
-- `title` — the episode title as it should appear
-- `permalink` — the URL path, e.g. `/episodes/vol-48/`
+- `title` — the episode title as it should appear. Use the plain volume
+  number with no leading zeros ("Vol 7", not "Vol 007"), even though the
+  oldest files are named `vol-001.md` through `vol-021.md`
+- `permalink` — the URL path, e.g. `/episodes/vol-51/`
 - `date` — `YYYY-MM-DD`, controls sort order and the displayed date
-- `coverImage` — path to the cover art, e.g. `/img/episodes/vol-48.jpg`
+- `coverImage` — path to the cover art, e.g. `/img/episodes/vol-51.jpg`
   (see "Site-wide and episode images" below for the naming convention)
-- `excerpt` — one sentence shown on the homepage card
+- `excerpt` — one sentence shown on the homepage card. Also used as the
+  page's meta description and link-preview text (see "SEO & crawler
+  files" below)
 - `nextShow` — optional callout box (next go-live date, etc). Delete this
-  line entirely if you don't want the box.
+  line entirely if you don't want the box. Supports inline Markdown links,
+  e.g. `...for [Volume 50](/episodes/vol-50/)!`
 - `series` — optional; set to `"Music Night REWIND"` for a Rewind episode.
   Changes the small eyebrow label above the title.
 - `djs` — the set order list. Each entry is a name, an optional `link`
@@ -116,7 +124,14 @@ content in the episode template." Eleventy then:
   templating (`{{ variable }}`, `{% for dj in djs %}`) to loop over the
   `djs` array from front matter.
 - **`index.njk`** (homepage) — loops over `collections.episodes` (every
-  file in `src/episodes/`) and prints a card for each.
+  file in `src/episodes/`) and prints a card for each, under an
+  "Episodes" heading. A List / Grid toggle switches the layout; the
+  visitor's choice is remembered in their browser (`localStorage`), and
+  the toggle stays hidden if JavaScript is off (the list view still
+  works).
+
+External links in the header icons and footer open in a new tab
+(`target="_blank" rel="noopener noreferrer"`).
 
 ## `.eleventy.js` — the config file
 
@@ -129,7 +144,9 @@ This is the closest thing to "backend logic" here:
   episodes automatically appear at the top of the homepage, and at the
   top of the sitemap, with zero manual list-editing
 - Defines the `readableDate` / `shortDate` / `isoDate` filters used in the
-  templates
+  templates, plus `absoluteUrl` (turns `/img/...` into a full
+  `https://www.edcdiscordmusicnight.live/img/...` URL for meta tags) and
+  `mdInline` (renders Markdown links in `nextShow`)
 - Passes `src/css`, `src/img`, `src/robots.txt`, and `src/CNAME` straight
   through to the output untouched
 
@@ -140,8 +157,11 @@ This is the closest thing to "backend logic" here:
 - **Add a link to the nav or footer** — edit `src/_data/site.json`
   (the `links` array is the footer list; `twitch` / `discord` feed the
   header icons). One place, used everywhere.
-- **Add a new episode** — copy an existing `.md` file, change the front
-  matter, write the intro. No HTML touched.
+- **Add a new episode** — copy the latest `.md` file to `vol-NN.md`,
+  drop the cover art in as `src/img/episodes/vol-NN.jpg`, change the front
+  matter (title, permalink, date, coverImage, excerpt, nextShow, djs),
+  write the intro. No HTML touched. Then update the previous episode's
+  `nextShow` to link to the new one, e.g. `[Volume 51](/episodes/vol-51/)`.
 - **Change colors / fonts / spacing** — `src/css/style.css`, plain CSS.
 - **Change the structure of every episode page** — edit `episode.njk`.
 
@@ -149,10 +169,12 @@ This is the closest thing to "backend logic" here:
 
 `src/img/site/` holds the header banner, the footer mascot, and the
 favicon (`logo.jpg`, `mascot.jpg`, `edcfav.ico` — referenced from
-`site.json` and `base.njk`). These almost never change.
+`site.json` and `base.njk`), plus the Twitch and Discord header icons
+(`twitch-icon.svg`, `discord-icon.svg`, applied from `style.css`). These
+almost never change.
 
 `src/img/episodes/` holds cover art, one file per episode, named to match
-that episode's slug — `vol-47.jpg` for `vol-47.md`, and so on. Keep using
+that episode's slug — `vol-50.jpg` for `vol-50.md`, and so on. Keep using
 that same `<slug>.<ext>` convention for new episodes: drop the file in,
 point `coverImage` at `/img/episodes/<slug>.<ext>` in that episode's front
 matter, done.
@@ -160,9 +182,9 @@ matter, done.
 `scripts/migrate-images.mjs` is the one-time tool that originally pulled
 every cover (plus the logo and mascot) off Blogger's CDN and rewrote the
 front matter to point at local files — that migration is already done for
-all 48 episodes, so it's not part of the regular workflow anymore. It's
-still there if you ever need it again (a bulk re-fetch, a new batch of old
-posts to migrate, etc.): `npm run migrate-images -- --dry-run` previews,
+every episode that came over from Blogger, so it's not part of the
+regular workflow anymore. It's still there if you ever need it again (a
+bulk re-fetch, a new batch of old posts to migrate, etc.): `npm run migrate-images -- --dry-run` previews,
 `npm run migrate-images` runs it for real, and it always skips anything
 whose image path is already local.
 
@@ -180,6 +202,14 @@ whose image path is already local.
   homepage (mascot, same type and color system), served whenever GitHub
   Pages can't find a matching path. Output as `_site/404.html`, which is
   the specific filename GitHub Pages looks for.
+- **Meta tags (in `base.njk`'s `<head>`)** — every page gets a
+  `<title>`, meta description, canonical URL, Open Graph and X/Twitter
+  card tags (what Discord, Facebook, etc. use for link previews), and
+  JSON-LD structured data for Google. On episode pages these come from
+  the front matter automatically: `title`, `excerpt` as the description,
+  and `coverImage` as the preview image. Pages without a cover fall back
+  to `site.json`'s `description` and the site logo. Nothing to fill in
+  by hand.
 
 ## Running it locally
 
@@ -199,7 +229,7 @@ GitHub-managed static bucket.
 
 ```bash
 git add .
-git commit -m "Add Vol 48"
+git commit -m "Add Vol 51"
 git push
 ```
 
