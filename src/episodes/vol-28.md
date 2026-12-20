@@ -16,7 +16,13 @@ djs:
       - label: SoundCloud
         url: 'https://soundcloud.com/dj-raain/edc-mnl-dec-24'
   - name: House of Discord Rats (BlueDimension > J.A.R. > Floorpocket)
-    link: 'https://soundcloud.com/blue6dimension'
+    artists:
+      - name: BlueDimension
+        link: 'https://soundcloud.com/blue6dimension'
+      - name: J.A.R.
+        link: 'https://www.mixcloud.com/J-A-R'
+      - name: Floorpocket
+        link: 'https://soundcloud.com/floorpocket'
     items:
       - label: VOD
         url: >-

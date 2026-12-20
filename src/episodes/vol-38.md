@@ -9,7 +9,7 @@ nextShow: >-
   Our next go-live date is December 20th for [Volume 39](/episodes/vol-39/)!! Until then catch us
   live for MNL Rewind every Sunday night at 8PM ET/5PM PT!
 djs:
-  - name: Von Klaus
+  - name: Admiral Von Klaus
     link: 'https://soundcloud.com/warden-navy'
     items:
       - label: VOD
@@ -42,7 +42,11 @@ djs:
         url: >-
           https://mega.nz/file/CownkRwJ#yCOx04y6NyE2O2Sl6XyJhshBVkIFnXGzb9if0D10VoY
   - name: 'DJ Panda x Champs present PRØJECT: CHΔMPΔNDΔ'
-    link: 'https://soundcloud.com/amanda-waggoner-91594060'
+    artists:
+      - name: DJ Panda
+        link: 'https://soundcloud.com/amanda-waggoner-91594060'
+      - name: Champs
+        link: 'https://www.champsdj.com'
     items:
       - label: VOD
         url: >-

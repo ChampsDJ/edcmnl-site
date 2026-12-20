@@ -256,6 +256,10 @@ button:focus-visible {
   background: var(--panel);
   outline: 1px solid var(--panel-line);
 }
+/* The build wraps images in <picture> (responsive WebP/JPEG); make it
+   fill the same box the <img> used to, so layout is unchanged. */
+.episode-card__art picture { display: block; width: 100%; height: 100%; }
+.episode__hero picture { display: block; width: 100%; }
 .episode-card__art img {
   width: 100%; height: 100%;
   object-fit: cover;
@@ -361,7 +365,7 @@ button:focus-visible {
   outline: 1px solid var(--panel-line);
   margin-bottom: 2rem;
 }
-.episode__cover { width: 100%; display: block; }
+.episode__cover { width: 100%; height: auto; display: block; }
 
 .episode__eyebrow {
   margin: 0 0 0.5rem;
@@ -461,6 +465,8 @@ button:focus-visible {
   margin-bottom: 0.4rem;
 }
 a.setlist__name:hover { color: var(--magenta); }
+.setlist__name a { color: inherit; text-decoration: none; }
+.setlist__name a:hover { color: var(--magenta); }
 
 .setlist__extras {
   list-style: none;

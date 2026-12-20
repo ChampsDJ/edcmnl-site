@@ -4,7 +4,7 @@ layout: base.njk
 <article class="episode">
 
   <div class="episode__hero">
-    <img class="episode__cover" src="{{ coverImage }}" alt="{{ title }} cover art" loading="lazy">
+    <img class="episode__cover" src="{{ coverImage }}" alt="{{ title }} cover art" loading="eager" fetchpriority="high" sizes="(max-width: 800px) 100vw, 760px">
   </div>
 
   <div class="episode__header">
@@ -31,7 +31,9 @@ layout: base.njk
       <li class="setlist__item">
         <div class="setlist__number">{{ loop.index }}</div>
         <div class="setlist__body">
-          {% if dj.link %}
+          {% if dj.artists %}
+          <span class="setlist__name">{{ dj.name | linkArtists(dj.artists) | safe }}</span>
+          {% elif dj.link %}
           <a class="setlist__name" href="{{ dj.link }}">{{ dj.name }}</a>
           {% else %}
           <span class="setlist__name">{{ dj.name }}</span>

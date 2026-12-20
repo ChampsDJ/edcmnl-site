@@ -17,7 +17,7 @@ djs:
         url: >-
           https://soundcloud.com/spectral_redshift/spookfest-2024-eulogy-for-the-universe
   - name: JuiceGrenade
-    link: 'https://juicegrenade.com/'
+    link: 'https://twitch.tv/juicegrenade'
     items:
       - label: VOD
         url: >-
@@ -66,7 +66,7 @@ djs:
         url: >-
           https://mega.nz/file/vwZRASYZ#6puGIwQoPMKCQDs8KeLKXcLi3px_1zl0qPATZiv0X54
 ---
-It's time for the third spoopy edition of EDC Discord Music Night LIVE. A few tricks and many treats after the jump!
+It's time for the third spoopy edition of EDC Discord Music Night LIVE. A few tricks and many treats below!
 
 8 exclusively spoopy MNL sets all available for you to watch and download at your leisure! Enjoy!
 

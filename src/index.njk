@@ -54,7 +54,7 @@ title: EDC Discord Music Night LIVE
     {% set shortTitle = episode.data.title | replace(r/^.*Vol\s+0*/, "Vol ") %}
     <a class="episode-card" href="{{ episode.url }}">
       <div class="episode-card__art">
-        <img src="{{ episode.data.coverImage }}" alt="" loading="lazy">
+        <img src="{{ episode.data.coverImage }}" alt="" loading="lazy" sizes="(max-width: 560px) 50vw, 240px">
       </div>
       <div class="episode-card__body">
         <p class="episode-card__date">{{ episode.data.date | shortDate }}</p>

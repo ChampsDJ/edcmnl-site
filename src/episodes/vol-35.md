@@ -41,7 +41,7 @@ djs:
       - label: VOD
         url: >-
           https://mega.nz/file/64xlBQwD#FDbUHMnAX19Ea2sLM_PbHQkGceCKJ55PNeTMpp_O85M
-  - name: Shellbellskiii
+  - name: Shellbellskii
     link: 'https://soundcloud.com/shellbellskiii'
     items:
       - label: VOD

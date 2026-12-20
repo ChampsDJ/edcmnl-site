@@ -42,7 +42,11 @@ djs:
         url: >-
           https://mega.nz/file/TkxHlRpL#N-p4yj3dVRaXNpu9zgDsS4VhKGKnLEgnuYKgXCevjI4
   - name: Shellbellskii b2b Floorpocket
-    link: 'https://soundcloud.com/shellbellskiii'
+    artists:
+      - name: Shellbellskii
+        link: 'https://soundcloud.com/shellbellskiii'
+      - name: Floorpocket
+        link: 'https://soundcloud.com/floorpocket'
     items:
       - label: VOD
         url: >-

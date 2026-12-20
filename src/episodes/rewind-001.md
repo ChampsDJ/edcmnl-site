@@ -8,7 +8,7 @@ excerpt: 'A special surprise LIVE Rewind featuring DJ Panda, Papabear, and HXADC
 series: Music Night REWIND
 nextShow: >-
   Our next Music Night LIVE is on [October 19th](/episodes/vol-26/) at 7pm ET! It will be our
-  Halloween episode with plenty of spooky surprises!
+  Halloween episode with plenty of spooky surprises! You don't want to miss this one!
 djs:
   - name: HXADCBL
     link: 'https://www.mixcloud.com/hxadcbl/'
@@ -29,9 +29,13 @@ djs:
         url: >-
           https://mega.nz/file/TkRmjADZ#ZXFAqa4jse0GdtBXVeP8_HJ0NEatSpyvQm9fqAqmDRo
 ---
-Wow... this set of uploads is special. Near the end of 2023, we decided to start doing a recap series on the Twitch channel called EDC Discord Music Night Rewind. We've run this twice weekly show for 10 months now, showcasing previous MNL sets we'd accrued in the previous year and a half of running the show.
+Wow... this set of uploads is special.
 
-Our one-year anniversary of Rewind is coming up in November, and what better way to kick off the celebrations than a SURPRISE LIVE REWIND! Papabear and Ronin (HXADCBL) surprised us with a special guest in the MNL Studios, our very own DJ Panda! She's in town for a huge EDC Discord meetup for a local show and decided to stop by the studios to meet up with our show runners, and they decided to take this Rewind episode to the next level and mix live!
+Near the end of 2023, we decided to start doing a recap series on the Twitch channel called EDC Discord Music Night Rewind. We've run this twice weekly show for 10 months now. This was a way to showcase three previous MNL sets that we had accrued in the previous year and a half of running the show.
+
+Our one-year anniversary of Rewind is coming up in November and what better way to kick off the celebrations than a SURPRISE LIVE REWIND! WHAT?! But, you just told me Rewind was past Music Night LIVE sets, re-aired, what is a LIVE REWIND show?! Funny you may ask because even I didn't know until tonight!
+
+Papabear and Ronin (HXADCBL) surprised us with a special guest in the MNL Studios, our very own DJ Panda! She's in town for a huge EDC Discord meetup for a local show and decided to stop by the studios to meet up with our show runners, and they decided to take this Rewind episode to the next level and mix live!
 
 Remember to tune into EDC Discord Music Night Rewind every Wednesday and Sunday evening at 8PM ET/5PM PT!
 

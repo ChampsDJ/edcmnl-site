@@ -25,7 +25,11 @@ djs:
         url: >-
           https://soundcloud.com/djjustinjmusic/edc-discord-mnl-live-set-progressive-house-set-mix-98
   - name: Panda Dimension (DJ Panda b2b BlueDimension)
-    link: 'https://soundcloud.com/amanda-waggoner-91594060'
+    artists:
+      - name: DJ Panda
+        link: 'https://soundcloud.com/amanda-waggoner-91594060'
+      - name: BlueDimension
+        link: 'https://soundcloud.com/blue6dimension'
     items:
       - label: VOD
         url: >-

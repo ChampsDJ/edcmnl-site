@@ -75,9 +75,3 @@ djs:
 This July we had our 2nd genre-specific event with our Oops All Trance edition. 8 exclusive MNL sets all available for you to watch and download at your leisure. Our main event, and our special After Dark rewind, was definitely a weekend to relive!
 
 We hope we see you live with us on Twitch and on the EDC Discord! Here's a link to the [EDC Discord Music Night LIVE Twitch channel](https://twitch.tv/edcdiscordmusicnight)! Give us a follow to be notified when we go live!
-
-## Oops All Trance Extended Sets
-
-## After Dark Special Sets
-
-(see set list below for the After Dark lineup)

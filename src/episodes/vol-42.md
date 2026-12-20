@@ -10,7 +10,11 @@ nextShow: >-
   for MNL Rewind every Sunday night at 8PM ET/5PM PT!
 djs:
   - name: 'Panda Dimension: DJ Panda b2b BlueDimension'
-    link: 'https://soundcloud.com/amanda-waggoner-91594060'
+    artists:
+      - name: DJ Panda
+        link: 'https://soundcloud.com/amanda-waggoner-91594060'
+      - name: BlueDimension
+        link: 'https://soundcloud.com/blue6dimension'
     items:
       - label: VOD
         url: >-
@@ -23,7 +27,7 @@ djs:
       - label: VOD
         url: >-
           https://mega.nz/file/vxZzgIzR#OyewXmhvRhaXBa-rRSVZo-5_jD_VjgQjjI_ivIr3bBg
-  - name: Juice Grenade
+  - name: JuiceGrenade
     link: 'https://twitch.tv/juicegrenade'
     items:
       - label: VOD

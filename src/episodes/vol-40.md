@@ -36,7 +36,11 @@ djs:
         url: >-
           https://soundcloud.com/floorpocket/floorpocket-edc-discord-mnl40-jan-2026
   - name: 'The Panda Shells: DJ Panda b2b Shellbellskii'
-    link: 'https://soundcloud.com/amanda-waggoner-91594060'
+    artists:
+      - name: DJ Panda
+        link: 'https://soundcloud.com/amanda-waggoner-91594060'
+      - name: Shellbellskii
+        link: 'https://soundcloud.com/shellbellskiii'
     items:
       - label: VOD
         url: >-

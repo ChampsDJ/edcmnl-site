@@ -112,6 +112,25 @@ content in the episode template." Eleventy then:
 - `djs` — the set order list. Each entry is a name, an optional `link`
   (their socials/music), and an `items` list of extra links (VOD,
   SoundCloud, etc.) — add as many `items` as you want per DJ.
+  For a b2b or multi-DJ set, use `artists` instead of `link` so each
+  DJ's name links to their own profile:
+
+  ```yaml
+  - name: 'Panda Dimension: DJ Panda b2b BlueDimension'
+    artists:
+      - name: DJ Panda
+        link: 'https://soundcloud.com/...'
+      - name: BlueDimension
+        link: 'https://soundcloud.com/...'
+    items:
+      - label: VOD
+        url: 'https://mega.nz/...'
+  ```
+
+  Each artist `name` must appear in the set `name` exactly as written,
+  in the same order.
+- All external links (DJ profiles, VODs, intro links) open in a new tab
+  automatically; there's nothing to add per link.
 
 ## The templates (`_includes/`)
 
@@ -178,6 +197,14 @@ that episode's slug — `vol-50.jpg` for `vol-50.md`, and so on. Keep using
 that same `<slug>.<ext>` convention for new episodes: drop the file in,
 point `coverImage` at `/img/episodes/<slug>.<ext>` in that episode's front
 matter, done.
+
+You don't need to resize cover art. At build time the Eleventy Image
+plugin (`@11ty/eleventy-img`, set up in `.eleventy.js`) turns every
+`<img>` into small WebP + JPEG copies at 400/800/1500px wide, written to
+`_site/img/opt/`, and the browser picks the right size. A 6 MB cover
+becomes a ~20 KB homepage thumbnail. The originals stay in `src/img/` and
+are still used for link previews. The header banner and footer mascot
+are already small and are skipped (`eleventy:ignore`).
 
 `scripts/migrate-images.mjs` is the one-time tool that originally pulled
 every cover (plus the logo and mascot) off Blogger's CDN and rewrote the

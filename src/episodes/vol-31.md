@@ -20,14 +20,14 @@ djs:
         url: >-
           https://mega.nz/file/C0JTgB5B#N9SJ837SHBsq19KEzNepbZps4CI4TYJ35vROjblQS-A
       - label: SoundCloud
-        url: 'https://soundcloud.com/warden-navy/edc-music-live-march-techno-mix'
+        url: 'https://soundcloud.com/warden-navy/edc-music-night-live-march-techno-mix'
   - name: J.A.R.
     link: 'https://www.mixcloud.com/J-A-R/'
     items:
       - label: VOD
         url: >-
           https://mega.nz/file/7whUFQTJ#Ar70GM4IOwkd2qzju_hQ4atVIvwNiqX_QqY084-qLtI
-      - label: MixCloud
+      - label: Mixcloud
         url: >-
           https://www.mixcloud.com/J-A-R/the-jank-sessions-volume-4-clubbin-at-the-house/
   - name: BlueDimension

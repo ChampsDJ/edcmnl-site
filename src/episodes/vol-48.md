@@ -9,7 +9,7 @@ nextShow: >-
   Our next go-live date is November 14th at 7PM ET / 4PM PT for [Volume 49](/episodes/vol-49/). Catch us for MNL Rewind every Sunday night at
   8PM ET / 5PM PT until then.
 djs:
-  - name: Raain
+  - name: RAAIN
     link: 'https://soundcloud.com/dj-raain'
     items:
       - label: VOD

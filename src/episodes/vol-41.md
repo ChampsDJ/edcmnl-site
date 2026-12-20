@@ -38,7 +38,11 @@ djs:
       - label: SoundCloud
         url: 'https://soundcloud.com/5tacey88/stacey88-presents-no-sections'
   - name: 'PapaDCBL: Papabear b2b HXADCBL'
-    link: 'https://www.mixcloud.com/papabear1977/'
+    artists:
+      - name: Papabear
+        link: 'https://www.mixcloud.com/papabear1977'
+      - name: HXADCBL
+        link: 'https://www.mixcloud.com/hxadcbl'
     items:
       - label: VOD
         url: >-

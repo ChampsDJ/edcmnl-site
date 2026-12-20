@@ -52,7 +52,13 @@ djs:
         url: >-
           https://mega.nz/file/nwxCRCxQ#95mJqAavE1ilv9vN6oLeKxAcdW-Htl3780E-_OPp0Dc
   - name: RAAIN b2b HXADCBL b2b Papabear (Afters)
-    link: 'https://soundcloud.com/dj-raain'
+    artists:
+      - name: RAAIN
+        link: 'https://soundcloud.com/dj-raain'
+      - name: HXADCBL
+        link: 'https://www.mixcloud.com/hxadcbl'
+      - name: Papabear
+        link: 'https://www.mixcloud.com/papabear1977'
     items:
       - label: VOD
         url: >-

@@ -69,8 +69,6 @@ djs:
       - label: VOD
         url: >-
           https://mega.nz/file/ewQSSALD#zqdgHYNxj5oTx6iFaA021FaUd2fud4U-zVe9CxsPn2U
-      - label: SoundCloud
-        url: 'https://soundcloud.com/floorpocket/marsupial-mode-3'
 ---
 Champs' second and final hosted EDC Discord Music Night LIVE was quite a journey covering a few flavors of house, trance, techno, dubstep/heavy bass, and dnb. As always we had quite a mix of genres covered here, we hope you enjoy the VODs!
 

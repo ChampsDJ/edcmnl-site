@@ -1,6 +1,6 @@
 ---
 layout: episode.njk
-title: EDC Discord Music Night Live Vol 29
+title: EDC Discord Music Night LIVE Vol 29
 permalink: /episodes/vol-29/
 date: '2025-01-18'
 coverImage: /img/episodes/vol-29.jpg
