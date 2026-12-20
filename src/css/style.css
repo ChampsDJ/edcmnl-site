@@ -239,8 +239,10 @@ button:focus-visible {
 
 .episode-card {
   display: grid;
-  grid-template-columns: 168px 1fr;
-  gap: 1.5rem;
+  /* Thumbnail = exactly one grid-view tile (a third of the column, minus
+     the two grid gaps), so toggling List/Grid doesn't resize the art. */
+  grid-template-columns: calc((100% - 2 * var(--card-gap)) / 3) 1fr;
+  gap: var(--card-gap);
   padding: 1.75rem 0;
   border-bottom: 1px solid var(--panel-line);
   text-decoration: none;
@@ -306,7 +308,8 @@ button:focus-visible {
 }
 
 @media (max-width: 560px) {
-  .episode-card { grid-template-columns: 96px 1fr; gap: 1rem; }
+  /* Phones: half the column, matching the 2-column grid */
+  .episode-card { grid-template-columns: calc((100% - var(--card-gap)) / 2) 1fr; }
   .episode-card__title { font-size: 1.1rem; }
 }
 
@@ -315,12 +318,13 @@ button:focus-visible {
 
 /* ---------------------------------------------------------
    Grid view (toggled by the is-grid class on .episode-list)
-   4 columns on desktop, 3 on tablet, 2 on phones
+   3 columns on desktop and tablet, 2 on phones
 --------------------------------------------------------- */
+.episode-cards { --card-gap: 1.5rem; }
 .is-grid .episode-cards {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 2rem 1.25rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem var(--card-gap);
   padding-top: 2rem;
 }
 
@@ -349,14 +353,11 @@ button:focus-visible {
 .is-grid .episode-card__title-full { display: none; }
 .is-grid .episode-card__title-short { display: inline; }
 
-@media (max-width: 860px) {
-  .is-grid .episode-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
 @media (max-width: 560px) {
+  .episode-cards { --card-gap: 1rem; }
   .is-grid .episode-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem 1rem;
+    gap: 1.5rem var(--card-gap);
   }
   .is-grid .episode-card__title { font-size: 0.95rem; }
 }
