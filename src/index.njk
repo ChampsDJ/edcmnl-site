@@ -52,12 +52,12 @@ title: EDC Discord Music Night LIVE
   <div class="episode-cards">
     {% for episode in collections.episodes %}
     {% set shortTitle = episode.data.title | replace(r/^.*Vol\s+0*/, "Vol ") %}
-    <a class="episode-card" href="{{ episode.url }}">
+    <a class="episode-card{% if episode.data.coverWide %} episode-card--wide{% endif %}" href="{{ episode.url }}">
       <div class="episode-card__art{% if episode.data.coverWide %} episode-card__art--wide{% endif %}">
         {%- if episode.data.coverWide %}
         <img class="episode-card__backdrop" src="{{ episode.data.coverImage }}" alt="" aria-hidden="true" loading="lazy" sizes="(max-width: 560px) 50vw, 300px">
         {%- endif %}
-        <img src="{{ episode.data.coverImage }}" alt="" loading="lazy" sizes="(max-width: 560px) 50vw, 300px">
+        <img src="{{ episode.data.coverImage }}" alt="" loading="lazy" sizes="{% if episode.data.coverWide %}(max-width: 980px) 100vw, 900px{% else %}(max-width: 560px) 50vw, 300px{% endif %}">
       </div>
       <div class="episode-card__body">
         <p class="episode-card__date">{{ episode.data.date | shortDate }}</p>

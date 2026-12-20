@@ -149,9 +149,12 @@ content in the episode template." Eleventy then:
 - **`index.njk`** (homepage) — loops over `collections.episodes` (every
   file in `src/episodes/`) and prints a card for each, under an
   "Episodes" heading. A List / Grid toggle switches the layout (grid is
-  3 columns on desktop and tablet, 2 on phones). The thumbnail is the
-  same size in both views: the list thumbnail is sized as exactly one
-  grid tile, so toggling never resizes the art. The visitor's choice
+  3 tiles per row on desktop and tablet, 2 on phones; under the hood
+  it's 6 tracks, with square tiles spanning 2 and wide banners 3). The
+  square thumbnail is the same size in both views: the list thumbnail
+  is sized as exactly one grid tile, so toggling never resizes the art.
+  Wide Vol 1–14 banners get their own layout (see "Site-wide and
+  episode images"). The visitor's choice
   is remembered in their browser (`localStorage`), and the toggle stays
   hidden if JavaScript is off (the list view still works).
 
@@ -221,10 +224,17 @@ becomes a ~20 KB homepage thumbnail. The originals stay in `src/img/` and
 are still used for link previews. The header banner and footer mascot
 are already small and are skipped (`eleventy:ignore`).
 
-Homepage thumbnails are square. Covers from Vol 15 on are square flyers
-and fill the tile. The Vol 1–14 covers are wide banners, so instead of
-cropping them (which cut off the lineup and date), the homepage shows
-the whole banner centered over a blurred, darkened copy of itself.
+Covers from Vol 15 on are square flyers and get square homepage tiles.
+The Vol 1–14 covers are wide banners, so their homepage cards get a
+wide layout instead of a cropped square:
+
+- **List view:** the banner spans the full column at its own shape,
+  with the date, title and excerpt below it.
+- **Grid view:** two banners per row, each 1.5 tiles wide (16:9 box;
+  the extra-wide 2.5:1 banners sit centered over a blurred, darkened
+  copy of themselves). The first banner always starts a new row. On
+  phones each banner spans the full width.
+
 This is automatic: `src/episodes/episodes.11tydata.js` reads each
 cover's size at build time and sets `coverWide` for anything clearly
 wider than square, and `index.njk` / `style.css` handle the rest. Square

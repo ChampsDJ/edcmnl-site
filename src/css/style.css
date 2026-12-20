@@ -283,6 +283,14 @@ button:focus-visible {
 }
 .episode-card:hover .episode-card__art--wide .episode-card__backdrop { transform: scale(1.3); }
 
+/* List view, wide covers: the banner spans the full column at its own
+   shape, with the date/title/excerpt below it. */
+.episode-list:not(.is-grid) .episode-card--wide { grid-template-columns: 1fr; }
+.episode-list:not(.is-grid) .episode-card--wide .episode-card__art { aspect-ratio: auto; }
+.episode-list:not(.is-grid) .episode-card--wide picture { position: static; }
+.episode-list:not(.is-grid) .episode-card--wide img { height: auto; }
+.episode-list:not(.is-grid) .episode-card--wide picture:has(.episode-card__backdrop) { display: none; }
+
 .episode-card__date {
   margin: 0 0 0.35rem;
   color: var(--ink-faint);
@@ -318,12 +326,12 @@ button:focus-visible {
 
 /* ---------------------------------------------------------
    Grid view (toggled by the is-grid class on .episode-list)
-   3 columns on desktop and tablet, 2 on phones
+   3 tiles per row on desktop and tablet (6 tracks, see below), 2 on phones
 --------------------------------------------------------- */
 .episode-cards { --card-gap: 1.5rem; }
 .is-grid .episode-cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 2rem var(--card-gap);
   padding-top: 2rem;
 }
@@ -338,6 +346,14 @@ button:focus-visible {
 }
 
 .is-grid .episode-card__excerpt { display: none; }
+
+/* Grid view, wide covers: two banners per row, each 1.5 tiles wide
+   (the grid uses 6 tracks; square tiles span 2, banners span 3). The
+   first banner always starts a new row so no row is left half-empty. */
+.is-grid .episode-card { grid-column: span 2; }
+.is-grid .episode-card--wide { grid-column: span 3; }
+.is-grid .episode-card:not(.episode-card--wide) + .episode-card--wide { grid-column: 1 / span 3; }
+.is-grid .episode-card--wide .episode-card__art { aspect-ratio: 16 / 9; }
 
 .is-grid .episode-card__date {
   margin: 0 0 0.15rem;
@@ -359,6 +375,9 @@ button:focus-visible {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem var(--card-gap);
   }
+  .is-grid .episode-card { grid-column: span 1; }
+  .is-grid .episode-card--wide,
+  .is-grid .episode-card:not(.episode-card--wide) + .episode-card--wide { grid-column: 1 / -1; }
   .is-grid .episode-card__title { font-size: 0.95rem; }
 }
 
