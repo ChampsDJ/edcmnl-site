@@ -51,7 +51,10 @@ confidence, ask.
 ### 2. Copy the cover art
 
 Copy (don't move) the main lineup image to `src/img/episodes/vol-NN.jpg`,
-keeping its extension. Don't resize it; the build makes optimized copies.
+keeping its extension. Don't resize or crop it; the build makes optimized
+copies. Flyers are normally square. If one is wide, that's fine too: the
+homepage detects wide covers and shows them uncropped (see README,
+"Site-wide and episode images").
 The timeslot image is only for reference and isn't added to the repo.
 
 ### 3. Look up every DJ's profile link

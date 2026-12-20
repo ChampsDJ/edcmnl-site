@@ -36,7 +36,8 @@ edcmnl-site/
 │   │   ├── vol-50.md              ← ONE FILE PER EPISODE — this is what you'll edit
 │   │   ├── vol-49.md
 │   │   ├── ... (51 total: Vol 1–50 plus Rewind 1)
-│   │   └── rewind-001.md
+│   │   ├── rewind-001.md
+│   │   └── episodes.11tydata.js     ← data shared by all episodes (detects wide covers, see below)
 │   ├── img/
 │   │   ├── site/                  ← logo, mascot, favicon, header icons — see "Site-wide and episode images" below
 │   │   └── episodes/               ← per-episode cover art, named to match each .md slug
@@ -147,10 +148,12 @@ content in the episode template." Eleventy then:
   `djs` array from front matter.
 - **`index.njk`** (homepage) — loops over `collections.episodes` (every
   file in `src/episodes/`) and prints a card for each, under an
-  "Episodes" heading. A List / Grid toggle switches the layout; the
-  visitor's choice is remembered in their browser (`localStorage`), and
-  the toggle stays hidden if JavaScript is off (the list view still
-  works).
+  "Episodes" heading. A List / Grid toggle switches the layout (grid is
+  3 columns on desktop and tablet, 2 on phones). The thumbnail is the
+  same size in both views: the list thumbnail is sized as exactly one
+  grid tile, so toggling never resizes the art. The visitor's choice
+  is remembered in their browser (`localStorage`), and the toggle stays
+  hidden if JavaScript is off (the list view still works).
 
 External links in the header icons and footer open in a new tab
 (`target="_blank" rel="noopener noreferrer"`).
@@ -168,7 +171,12 @@ This is the closest thing to "backend logic" here:
 - Defines the `readableDate` / `shortDate` / `isoDate` filters used in the
   templates, plus `absoluteUrl` (turns `/img/...` into a full
   `https://www.edcdiscordmusicnight.live/img/...` URL for meta tags) and
-  `mdInline` (renders Markdown links in `nextShow`)
+  `mdInline` (renders Markdown links in `nextShow`) and `linkArtists`
+  (links each DJ's name in a b2b set from its `artists` list)
+- Adds `target="_blank" rel="noopener noreferrer"` to every external link
+  in the built pages (the `externalLinks` transform)
+- Sets up the Eleventy Image plugin (responsive WebP/JPEG covers, see
+  "Site-wide and episode images")
 - Passes `src/css`, `src/img`, `src/robots.txt`, and `src/CNAME` straight
   through to the output untouched
 
@@ -212,6 +220,16 @@ plugin (`@11ty/eleventy-img`, set up in `.eleventy.js`) turns every
 becomes a ~20 KB homepage thumbnail. The originals stay in `src/img/` and
 are still used for link previews. The header banner and footer mascot
 are already small and are skipped (`eleventy:ignore`).
+
+Homepage thumbnails are square. Covers from Vol 15 on are square flyers
+and fill the tile. The Vol 1–14 covers are wide banners, so instead of
+cropping them (which cut off the lineup and date), the homepage shows
+the whole banner centered over a blurred, darkened copy of itself.
+This is automatic: `src/episodes/episodes.11tydata.js` reads each
+cover's size at build time and sets `coverWide` for anything clearly
+wider than square, and `index.njk` / `style.css` handle the rest. Square
+flyers are still the best fit for new episodes. Episode pages always
+show the full cover uncropped.
 
 `scripts/migrate-images.mjs` is the one-time tool that originally pulled
 every cover (plus the logo and mascot) off Blogger's CDN and rewrote the
