@@ -7,6 +7,10 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/CNAME": "CNAME" });
   eleventyConfig.addPassthroughCopy("src/robots.txt");
 
+  // Inline markdown filter, e.g. for links in an episode's nextShow callout
+  const md = require("markdown-it")({ html: false, linkify: false });
+  eleventyConfig.addFilter("mdInline", (str) => md.renderInline(String(str || "")));
+
   // Human readable date filter, e.g. "Saturday, September 12, 2026"
   eleventyConfig.addFilter("readableDate", (dateObj) => {
     return DateTime.fromJSDate(new Date(dateObj), { zone: "utc" }).toFormat(

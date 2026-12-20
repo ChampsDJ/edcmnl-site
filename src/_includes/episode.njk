@@ -19,7 +19,7 @@ layout: base.njk
 
   {% if nextShow %}
   <div class="episode__callout">
-    <p>{{ nextShow }}</p>
+    <p>{{ nextShow | mdInline | safe }}</p>
   </div>
   {% endif %}
 

@@ -6,7 +6,7 @@ date: '2026-11-14'
 coverImage: /img/episodes/vol-49.jpg
 excerpt: "November's Friendsgiving Thankful Edition featuring 6 exclusive DJ sets."
 nextShow: >-
-  Our next go-live date is December 19th at 7PM ET / 4PM PT for Volume 50! Catch us for MNL Rewind every Sunday night at
+  Our next go-live date is December 19th at 7PM ET / 4PM PT for [Volume 50](/episodes/vol-50/)! Catch us for MNL Rewind every Sunday night at
   8PM ET / 5PM PT until then.
 djs:
   - name: Ekso
