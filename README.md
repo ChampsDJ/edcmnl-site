@@ -21,7 +21,6 @@ hand.
 
 ```
 edcmnl-site/
-├── CLAUDE.md             ← runbook for AI agents building new episodes
 ├── .eleventy.js          ← build configuration — collections, filters, I/O paths
 ├── package.json           ← npm scripts (build, serve) + Eleventy as a dependency
 ├── src/                    ← everything Eleventy reads
@@ -198,7 +197,6 @@ This is the closest thing to "backend logic" here:
   `node scripts/find-artist.mjs "DJ name"` prints the links a DJ has
   used before, and `node scripts/check-links.mjs src/episodes/vol-NN.md`
   checks every link in the file (including MEGA) before you push.
-  `CLAUDE.md` has the full step-by-step an AI agent follows for this.
 - **Change colors / fonts / spacing** — `src/css/style.css`, plain CSS.
 - **Change the structure of every episode page** — edit `episode.njk`.
 
