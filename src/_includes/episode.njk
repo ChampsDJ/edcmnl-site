@@ -34,13 +34,13 @@ layout: base.njk
           {% if dj.artists %}
           <span class="setlist__name">{{ dj.name | linkArtists(dj.artists) | safe }}</span>
           {% elif dj.link %}
-          <a class="setlist__name" href="{{ dj.link }}">{{ dj.name }}</a>
+          <a class="setlist__name" href="{{ dj.link | safeUrl }}">{{ dj.name }}</a>
           {% else %}
           <span class="setlist__name">{{ dj.name }}</span>
           {% endif %}
           <ul class="setlist__extras">
             {% for item in dj.items %}
-            <li><a href="{{ item.url }}">{{ item.label }}</a></li>
+            <li><a href="{{ item.url | safeUrl }}">{{ item.label }}</a></li>
             {% endfor %}
           </ul>
         </div>
@@ -52,7 +52,7 @@ layout: base.njk
 
   {% if closingNote %}
   <div class="episode__closing">
-    {{ closingNote | safe }}
+    <p>{{ closingNote | mdInline | safe }}</p>
   </div>
   {% endif %}
 

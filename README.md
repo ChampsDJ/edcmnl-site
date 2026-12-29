@@ -31,6 +31,8 @@ edcmnl-site/
 │   │   └── episode.njk         ← the template that turns one episode's data into a page
 │   ├── css/
 │   │   └── style.css            ← all styling, one file
+│   ├── js/
+│   │   └── view-toggle.js        ← the homepage List / Grid buttons
 │   ├── episodes/
 │   │   ├── vol-50.md              ← ONE FILE PER EPISODE — this is what you'll edit
 │   │   ├── vol-49.md
@@ -48,9 +50,14 @@ edcmnl-site/
 ├── scripts/
 │   ├── find-artist.mjs                  ← look up a DJ's profile links from past episodes
 │   ├── check-links.mjs                   ← verify every link (incl. MEGA) in episode files
+│   ├── check-content.mjs                 ← catch mistakes in episode files
+│   ├── check-site.mjs                     ← catch broken links and images in the built site
+│   ├── serve-site.mjs, test-live.mjs       ← helpers for the browser tests
 │   └── migrate-images.mjs               ← one-off utility, not part of the normal workflow (see below)
+├── tests/                                ← automated tests (see "Automated tests" below)
 └── .github/workflows/
-    └── deploy.yml                         ← CI script that builds + publishes on every push
+    ├── deploy.yml                         ← tests, builds + publishes on every push
+    └── weekly.yml                          ← weekly check of links, npm packages and the live site
 ```
 
 ## How a single episode file works
@@ -179,7 +186,8 @@ This is the closest thing to "backend logic" here:
   in the built pages (the `externalLinks` transform)
 - Sets up the Eleventy Image plugin (responsive WebP/JPEG covers, see
   "Site-wide and episode images")
-- Passes `src/css`, `src/img`, `src/robots.txt`, and `src/CNAME` straight
+- Keeps episode files as plain data (see "Security" below)
+- Passes `src/css`, `src/js`, `src/img`, `src/robots.txt`, and `src/CNAME` straight
   through to the output untouched
 
 ## Making edits yourself
@@ -296,11 +304,58 @@ git push
 That's it. From there, GitHub Actions automatically:
 
 1. Spins up a temporary Linux runner
-2. Checks out the repo, runs `npm ci` and `npm run build`
+2. Checks the episode files, runs `npm run build`, and runs the browser
+   tests on the result. **If anything fails, it stops here** and the live
+   site stays as it was
 3. Uploads the resulting `_site/` folder to GitHub Pages
-4. Your live site updates within a minute or two — no manual deploy step,
+4. Your live site updates within a few minutes — no manual deploy step,
    ever, and the sitemap in that build always reflects exactly what got
-   pushed.
+   pushed
+5. Runs a quick browser test against the live site
+
+## Automated tests
+
+```bash
+npm test                 # everything that runs before a deploy (about 2 minutes)
+npm run test:content     # just the episode files (a few seconds)
+npm run test:links       # every external link, about a minute
+npm run test:live        # quick check of the live site
+```
+
+- **Episode files** (`test:content`) — missing or placeholder MEGA links,
+  wrong dates, permalinks or volume numbers, missing covers, `nextShow`
+  links to pages that don't exist, misspelled b2b artists, and links to
+  sites not on the list in `scripts/check-content.mjs` (add new ones
+  there). A set with no recording needs an explicit `items: []`.
+- **Security** (`test:security`) — builds hostile episode files and
+  confirms that no injected code runs.
+- **Built site** (`test:site`) — broken internal links and images, meta
+  tags, homepage and sitemap completeness, unexpected scripts or embeds.
+- **Browser** (`test:browser`) — opens every page in Chrome at desktop and
+  phone size and clicks through the cards, List / Grid buttons, header,
+  footer and DJ links. Also covers the 404 page and accessibility. Needs
+  Google Chrome installed, and `npm run build` first.
+- **Weekly** (`weekly.yml`, Mondays) — every external link, known security
+  holes in npm packages, and the live site. GitHub emails you if it fails.
+  Links marked `???` couldn't be checked (usually rate limiting) and don't
+  count as failures.
+
+## Security
+
+The site is static files, so there's no server, login or database to break
+into. The remaining ways in are the content, the build and the accounts:
+
+- Episode files are data only: HTML and template code are shown as text,
+  JavaScript front matter is refused, and only `https://`, `http://` or
+  on-site links are accepted.
+- The Content-Security-Policy in `base.njk` makes browsers refuse any
+  script that isn't a file in `src/js/`. Inline `<script>` code, embeds or
+  a new outside service won't work until it's changed there.
+- In GitHub Actions, only the deploy step can publish, and actions are
+  pinned to exact commits. `.npmrc` stops npm packages from running install
+  scripts.
+- Whoever controls the GitHub account or the domain registrar account
+  controls the site. Keep two-factor authentication on for both.
 
 ## Design notes
 

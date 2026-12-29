@@ -1,0 +1,39 @@
+name: Weekly check-up
+
+# Looks for problems that appear without anyone changing the site: deleted
+# MEGA/SoundCloud/YouTube files, newly found holes in npm packages, or trouble
+# with the live site. GitHub emails the repo owner when a run fails. It never
+# changes or deploys anything.
+
+on:
+  schedule:
+    - cron: "17 14 * * 1" # Mondays, 14:17 UTC (morning in the US)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Every external link
+            run: npm run test:links
+          - name: npm package security
+            run: npm audit --audit-level=high && npm audit signatures
+          - name: Live site
+            run: npm run test:live
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: ${{ matrix.run }}

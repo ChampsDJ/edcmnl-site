@@ -1,39 +1,127 @@
-name: Build and deploy site
+name: Test, build and deploy site
+
+# Every push to main is tested first; the site only goes live if everything
+# passes. Pull requests get the same tests but never deploy.
+#
+# Actions are pinned to exact commits, so a hijacked version tag can't slip
+# different code in. The comment after each one says which version it is.
 
 on:
   push:
     branches: ["main"]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  build:
+  checks:
+    name: Episode files and security
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24
-      - run: npm ci
+      - run: npm ci --ignore-scripts
+      - run: npm run test:content
+      - run: npm run test:security
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
       - run: npm run build
-      - uses: actions/upload-pages-artifact@v5
+      - run: npm run test:site
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:
           path: "_site"
 
-  deploy:
+  browser:
+    name: Browser tests (${{ matrix.device }})
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [desktop, phone]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      # Test the exact files that will be deployed.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: github-pages
+          path: artifact
+      - run: mkdir _site && tar -xf artifact/artifact.tar -C _site
+      - run: npm run test:browser -- --project=${{ matrix.device }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: failure()
+        with:
+          name: browser-report-${{ matrix.device }}
+          path: playwright-report
+          retention-days: 7
+
+  deploy:
+    needs: [checks, build, browser]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Only this job may publish, and it runs none of the npm packages.
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+
+  live:
+    name: Check the live site
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: github-pages
+          path: artifact
+      - name: Wait until the new homepage is live
+        run: |
+          mkdir _site && tar -xf artifact/artifact.tar -C _site
+          for i in $(seq 40); do
+            if curl -fsS https://www.edcdiscordmusicnight.live/ | cmp -s - _site/index.html; then exit 0; fi
+            sleep 15
+          done
+          echo "The live homepage still doesn't match this build after 10 minutes"; exit 1
+      - run: npm run test:live

@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {#- Browser-enforced allowlist: only this site's own scripts can run, so
+      injected inline or third-party scripts are blocked. #}
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 
   {%- set pageTitle = title or site.title %}
   {%- set pageDescription = description or excerpt or site.description %}
@@ -37,16 +40,16 @@
   {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
-    "headline": {{ title | dump | safe }},
-    "name": {{ title | dump | safe }},
-    "description": {{ pageDescription | dump | safe }},
-    "image": {{ pageImage | dump | safe }},
-    "datePublished": {{ date | isoDate | dump | safe }},
-    "url": {{ pageUrl | dump | safe }},
+    "headline": {{ title | jsonLd | safe }},
+    "name": {{ title | jsonLd | safe }},
+    "description": {{ pageDescription | jsonLd | safe }},
+    "image": {{ pageImage | jsonLd | safe }},
+    "datePublished": {{ date | isoDate | jsonLd | safe }},
+    "url": {{ pageUrl | jsonLd | safe }},
     "publisher": {
       "@type": "Organization",
-      "name": {{ site.title | dump | safe }},
-      "url": {{ site.url | dump | safe }}
+      "name": {{ site.title | jsonLd | safe }},
+      "url": {{ site.url | jsonLd | safe }}
     }
   }
   </script>
@@ -55,9 +58,9 @@
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": {{ site.title | dump | safe }},
-    "url": {{ (site.url + "/") | dump | safe }},
-    "description": {{ site.description | dump | safe }}
+    "name": {{ site.title | jsonLd | safe }},
+    "url": {{ (site.url + "/") | jsonLd | safe }},
+    "description": {{ site.description | jsonLd | safe }}
   }
   </script>
   {%- endif %}
@@ -77,8 +80,8 @@
       <img eleventy:ignore class="site-header__banner" src="{{ site.logoImage }}" alt="{{ site.title }}" width="800" height="99">
     </a>
     <nav class="site-header__nav">
-      <a href="{{ site.twitch }}" class="site-header__icon site-header__icon--twitch" aria-label="Twitch" target="_blank" rel="noopener noreferrer"></a>
-	  <a href="{{ site.discord }}" class="site-header__icon site-header__icon--discord" aria-label="Discord" target="_blank" rel="noopener noreferrer"></a>
+      <a href="{{ site.twitch | safeUrl }}" class="site-header__icon site-header__icon--twitch" aria-label="Twitch" target="_blank" rel="noopener noreferrer"></a>
+	  <a href="{{ site.discord | safeUrl }}" class="site-header__icon site-header__icon--discord" aria-label="Discord" target="_blank" rel="noopener noreferrer"></a>
     </nav>
   </header>
 
@@ -91,7 +94,7 @@
     <p class="site-footer__tagline">Until we meet again Under the Electric Sky... we vibe on Discord.</p>
     <ul class="site-footer__links">
       {% for link in site.links %}
-      <li><a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a></li>
+      <li><a href="{{ link.url | safeUrl }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a></li>
       {% endfor %}
     </ul>
     <p class="site-footer__est">Est. {{ site.founded }} &mdash; {{ site.title }} &middot; Website by <a href="https://matthewsburns.com/">Matthew Burns</a></p>

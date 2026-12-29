@@ -7,16 +7,24 @@
     "build": "eleventy",
     "serve": "eleventy --serve",
     "migrate-images": "node scripts/migrate-images.mjs",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node scripts/check-content.mjs && node --test tests/*.test.mjs && npm run build && node scripts/check-site.mjs && playwright test",
+    "test:content": "node scripts/check-content.mjs && node --test tests/content.test.mjs",
+    "test:security": "node --test tests/injection.test.mjs",
+    "test:site": "node scripts/check-site.mjs",
+    "test:browser": "playwright test",
+    "test:links": "node scripts/check-links.mjs",
+    "test:live": "node scripts/test-live.mjs"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.6",
+    "@11ty/eleventy": "^3.2.0",
     "@11ty/eleventy-img": "^7.1.1",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "gray-matter": "^4.0.3",
     "luxon": "^3.7.2",
-    "markdown-it": "^14.3.4"
+    "markdown-it": "^14.4.1"
   }
 }

@@ -2,21 +2,15 @@
 // Usage: node scripts/find-artist.mjs "Floorpocket" ["Crux" ...]
 // Matches case-insensitively on the set name, so partial names ("floor") work.
 // Results are newest episode first; the first link listed is the one to use.
-import fs from "node:fs";
-import path from "node:path";
-import matter from "gray-matter";
+import { loadEpisodes } from "./lib/episodes.mjs";
 
-const dir = path.join(import.meta.dirname, "..", "src", "episodes");
 const queries = process.argv.slice(2).map((q) => q.toLowerCase());
 if (!queries.length) {
   console.error('Usage: node scripts/find-artist.mjs "DJ name" ["another" ...]');
   process.exit(1);
 }
 
-const episodes = fs
-  .readdirSync(dir)
-  .filter((f) => f.endsWith(".md"))
-  .map((f) => ({ file: f, data: matter(fs.readFileSync(path.join(dir, f), "utf8")).data }))
+const episodes = loadEpisodes()
   .sort((a, b) => String(b.data.date).localeCompare(String(a.data.date)));
 
 for (const q of queries) {

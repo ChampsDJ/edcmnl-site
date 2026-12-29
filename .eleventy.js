@@ -1,6 +1,39 @@
 const { DateTime } = require("luxon");
 
+// Only allow link targets that can't run code: web links, or paths on this
+// site. Anything else ("javascript:", "data:", "//other-site") stops the build.
+function safeUrl(url) {
+  const s = String(url ?? "").trim();
+  if (/^https?:\/\/[^\s]+$/i.test(s) || /^\/(?![\/\\])[^\s]*$/.test(s)) return s;
+  throw new Error(`Unsafe or invalid link: "${s}"`);
+}
+
+function noCodeFrontMatter() {
+  throw new Error("Front matter must be plain YAML (start the file with ---), not code.");
+}
+
 module.exports = async function (eleventyConfig) {
+  // --- Security: treat episode files as data, never as code ---
+  // Front matter can otherwise be written as JavaScript (`---js`), which
+  // would run on the build machine.
+  eleventyConfig.setFrontMatterParsingOptions({
+    engines: {
+      js: noCodeFrontMatter,
+      javascript: noCodeFrontMatter,
+      jsLegacy: noCodeFrontMatter,
+      node: noCodeFrontMatter,
+    },
+  });
+  // Raw HTML in an episode's Markdown is shown as text, so a pasted
+  // <script> or <iframe> can't reach the live site.
+  eleventyConfig.amendLibrary("md", (lib) => lib.set({ html: false }));
+  eleventyConfig.addFilter("safeUrl", safeUrl);
+  // JSON for <script type="application/ld+json">. Escaping "<" keeps text
+  // such as "</script>" from ending the block early.
+  eleventyConfig.addFilter("jsonLd", (value) =>
+    JSON.stringify(value ?? "").replace(/</g, "\\u003c")
+  );
+
   // Responsive images: every <img> in the built HTML is resized at build
   // time into small WebP + JPEG copies (400/800/1500px wide) with a srcset,
   // so browsers download a ~50-150 KB image instead of the multi-MB
@@ -19,6 +52,7 @@ module.exports = async function (eleventyConfig) {
 
   // Static passthroughs
   eleventyConfig.addPassthroughCopy("src/css");
+  eleventyConfig.addPassthroughCopy("src/js");
   eleventyConfig.addPassthroughCopy("src/img");
   eleventyConfig.addPassthroughCopy({ "src/CNAME": "CNAME" });
   eleventyConfig.addPassthroughCopy("src/robots.txt");
@@ -39,7 +73,7 @@ module.exports = async function (eleventyConfig) {
       const i = rest.indexOf(artist.name);
       if (i === -1 || !artist.link) continue;
       out += escapeHtml(rest.slice(0, i)) +
-        `<a href="${escapeHtml(artist.link)}">${escapeHtml(artist.name)}</a>`;
+        `<a href="${escapeHtml(safeUrl(artist.link))}">${escapeHtml(artist.name)}</a>`;
       rest = rest.slice(i + artist.name.length);
     }
     return out + escapeHtml(rest);
@@ -79,7 +113,7 @@ module.exports = async function (eleventyConfig) {
     if (!(this.page.outputPath || "").endsWith(".html")) return content;
     return content.replace(/<a\s+([^>]*href="https?:\/\/[^"]+"[^>]*)>/gi, (tag, attrs) => {
       if (/\btarget=/i.test(attrs)) return tag;
-      if (/href="https?:\/\/(www\.)?edcdiscordmusicnight\.live/i.test(attrs)) return tag;
+      if (/href="https?:\/\/(www\.)?edcdiscordmusicnight\.live[\/"]/i.test(attrs)) return tag;
       return `<a ${attrs} target="_blank" rel="noopener noreferrer">`;
     });
   });
@@ -98,7 +132,9 @@ module.exports = async function (eleventyConfig) {
       data: "_data",
       output: "_site",
     },
-    markdownTemplateEngine: "njk",
+    // Episode text is plain Markdown. Running it through a template engine
+    // would let {{ ... }} in an episode file execute code during the build.
+    markdownTemplateEngine: false,
     htmlTemplateEngine: "njk",
   };
 };
